@@ -1,4 +1,4 @@
-经典
+经典实现，线程不安全。
 ```java
 public class ClassicSingleton {
     private static ClassicSingleton instance;
@@ -14,7 +14,7 @@ public class ClassicSingleton {
     }
 }
 ```
-同步
+同步getInstance实现，线程安全。但同步会降低性能，更严重的是只有第一次实例化时才需要同步，之后同步都是累赘。
 ```java
 public class ThreadSafeClassicSingleton {
     private static ThreadSafeClassicSingleton instance;
