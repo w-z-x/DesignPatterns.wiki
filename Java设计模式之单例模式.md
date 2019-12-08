@@ -1,4 +1,5 @@
-经典，线程不安全
+# Java设计模式之单例模式
+1. 经典，线程不安全
 ```java
 public class ClassicSingleton {
     private static ClassicSingleton instance;
@@ -14,7 +15,7 @@ public class ClassicSingleton {
     }
 }
 ```
-同步getInstance，线程安全（降低性能且累赘）
+2. 同步锁，线程安全（降低性能且累赘）
 ```java
 public class ThreadSafeClassicSingleton {
     private static ThreadSafeClassicSingleton instance;
@@ -30,7 +31,7 @@ public class ThreadSafeClassicSingleton {
     }
 }
 ``` 
-饿汉式，线程安全（由类加载器保证），类加载时马上创建实例
+3. 饿汉式，线程安全（由类加载器保证），类加载时马上创建实例
 ```java
 public class EagerSingleton {
     private static EagerSingleton instance = new EagerSingleton();
@@ -43,7 +44,7 @@ public class EagerSingleton {
     }
 }
 ```
-双重检查锁，线程安全（JDK1.5及之后版本），早期JVM的volatile实现会导致双重检查锁失效
+4. 双重检查锁，线程安全（JDK1.5及之后版本），早期JVM的volatile实现会导致双重检查锁失效
 ```java
 public class DoubleCheckedLockingSingleton {
     private static volatile DoubleCheckedLockingSingleton instance;
@@ -63,7 +64,7 @@ public class DoubleCheckedLockingSingleton {
     }
 }
 ```
-静态内部类，线程安全（由类加载器保证），类加载时不会马上创建实例
+5. 静态内部类，线程安全（由类加载器保证），类加载时不会马上创建实例
 ```java
 public class StaticInnerClassSingleton {
     private static class SingletonHolder {
@@ -78,7 +79,7 @@ public class StaticInnerClassSingleton {
     }
 }
 ```
-枚举，单例模式的最优实现
+6. 枚举，单例模式的最优实现
 ```java
 public enum EnumSingleton {
     INSTANCE;
