@@ -14,7 +14,7 @@ public class ClassicSingleton {
     }
 }
 ```
-同步getInstance，线程安全但降低性能且累赘。
+同步getInstance，线程安全（降低性能且累赘）
 ```java
 public class ThreadSafeClassicSingleton {
     private static ThreadSafeClassicSingleton instance;
@@ -30,7 +30,7 @@ public class ThreadSafeClassicSingleton {
     }
 }
 ``` 
-饿汉式，线程安全（由类加载器保证，有多个类加载器时则不然），类加载时马上创建实例
+饿汉式，线程安全（由类加载器保证），类加载时马上创建实例
 ```java
 public class EagerSingleton {
     private static EagerSingleton instance = new EagerSingleton();
@@ -43,7 +43,7 @@ public class EagerSingleton {
     }
 }
 ```
-双重检查锁，线程安全（不适用于JDK1.4及更早版本，JVM的volatile实现会导致双重检查锁失效）
+双重检查锁，线程安全（不适用于JDK1.4及更早版本），早期JVM的volatile实现会导致双重检查锁失效
 ```java
 public class DoubleCheckedLockingSingleton {
     private static volatile DoubleCheckedLockingSingleton instance;
@@ -63,7 +63,7 @@ public class DoubleCheckedLockingSingleton {
     }
 }
 ```
-静态内部类，线程安全
+静态内部类，线程安全（由类加载器保证），类加载时不会马上创建实例
 ```java
 public class StaticInnerClassSingleton {
     private static class SingletonHolder {
