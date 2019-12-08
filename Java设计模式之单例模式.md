@@ -43,7 +43,7 @@ public class EagerSingleton {
     }
 }
 ```
-双重检查锁，线程安全（不适用于JDK1.4及更早版本），早期JVM的volatile实现会导致双重检查锁失效
+双重检查锁，线程安全（JDK1.5及之后版本），早期JVM的volatile实现会导致双重检查锁失效
 ```java
 public class DoubleCheckedLockingSingleton {
     private static volatile DoubleCheckedLockingSingleton instance;
